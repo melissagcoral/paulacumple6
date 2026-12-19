@@ -14,12 +14,15 @@ const CONFIG = {
   lugar: 'Quinta M&D',
   direccion: 'Areguá, Paraguay',
   // Lo que se buscará en Google Maps (dirección o "lat,lng")
-  mapaBusqueda: '-25.323791,-57.375726',
+  mapaBusqueda: 'Quinta M&D, Areguá, Paraguay',
+  // Mapa embebido copiado de Google Maps (Compartir → Insertar un mapa). Si se deja '', se usa mapaBusqueda
+  mapaEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13711.898634546342!2d-57.39465951919555!3d-25.32377861236945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945db30075042189%3A0xc5ae272adbf35bc6!2sQuinta%20M%26D!5e1!3m2!1ses-419!2sus!4v1797723545194!5m2!1ses-419!2sus',
 
   dressCode: 'Negro, blanco o morado',
 
   // WhatsApp: número con código de país, SIN +, espacios ni guiones
-  whatsapp: '595991627505',
+  // ⚠️ PRUEBA: número de Melissa. El de confirmaciones real es 595991627505
+  whatsapp: '595981172777',
 
   firma: 'La familia de Paula',
 
@@ -51,7 +54,7 @@ $('#txt-firma').textContent = CONFIG.firma;
 
 /* Mapa */
 const q = encodeURIComponent(CONFIG.mapaBusqueda);
-$('#mapFrame').src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+$('#mapFrame').src = CONFIG.mapaEmbed || `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
 $('#directionsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
 
 /* Calendario de Google */

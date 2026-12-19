@@ -190,20 +190,28 @@ main { position: relative; z-index: 2; }
 .hero__dark--strike { color: var(--purple-2); }
 
 .portrait {
-  position: relative; width: 190px; height: 230px; margin: 1.2rem 0 .4rem;
-}
-.portrait__svg {
-  position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px);
-  border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
-  background: linear-gradient(180deg, #3b3150, #17131f);
+  position: relative;
+  width: min(300px, 72vw);
+  aspect-ratio: 1333 / 1500;
+  margin: 1rem 0 -2.2rem;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
 }
-.portrait__frame {
-  position: absolute; inset: 0;
-  border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
-  border: 6px double #b9a77d;
-  box-shadow: 0 0 0 3px #2a2218, 0 0 40px rgba(167,123,224,.35);
+.portrait__glow {
+  position: absolute; left: 50%; top: 8%;
+  width: 90%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,79,184,.55) 0%, rgba(123,79,184,.15) 50%, transparent 70%);
+  animation: glow 4s ease-in-out infinite;
 }
+@keyframes glow { 50% { opacity: .6; transform: translateX(-50%) scale(1.06); } }
+.portrait__img {
+  position: relative;
+  width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 0 18px rgba(0,0,0,.6));
+}
+.hero__name { position: relative; }
 
 .hero__name {
   font-family: var(--gothic); font-weight: 400;

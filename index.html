@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paula cumple 7 · Una fiesta muy Merlina 🖤</title>
+  <meta name="description" content="Estás invitado al cumpleaños número 7 de Paula. Una fiesta oscura, misteriosa y muy divertida.">
+  <meta property="og:title" content="Paula cumple 7 🖤 Fiesta Merlina">
+  <meta property="og:description" content="¡Estás invitado! Toca para ver fecha, lugar y confirmar asistencia.">
+  <meta name="theme-color" content="#0b0a10">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Portada / sobre ===== -->
+  <div id="intro" class="intro" role="dialog" aria-label="Abrir invitación">
+    <div class="intro__card">
+      <p class="intro__small">Has recibido una carta de</p>
+      <h1 class="intro__name">Paula</h1>
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope__flap"></div>
+        <div class="envelope__seal">P</div>
+      </div>
+      <button id="openBtn" class="btn btn--primary">Abrir invitación 🕷️</button>
+      <p class="intro__hint">Sube el volumen… hay música 🎻</p>
+    </div>
+  </div>
+
+  <!-- Efectos de ambiente -->
+  <div class="fog" aria-hidden="true"></div>
+  <div id="bats" class="bats" aria-hidden="true"></div>
+
+  <!-- Botón de música -->
+  <button id="musicBtn" class="music-btn" aria-label="Pausar o reproducir música" title="Música">
+    <span class="music-btn__icon">🎻</span>
+    <span class="music-btn__bars"><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <header class="hero section">
+      <div class="spider" aria-hidden="true"><span class="spider__thread"></span>🕷️</div>
+
+      <p class="hero__eyebrow">Te invito a una fiesta</p>
+      <p class="hero__dark">misteriosa, elegante y</p>
+      <p class="hero__dark hero__dark--strike">un poquito tenebrosa</p>
+
+      <div class="portrait">
+        <svg viewBox="0 0 200 240" class="portrait__svg" aria-hidden="true">
+          <!-- trenzas -->
+          <path d="M58 92 C46 130 52 160 44 196" stroke="#111" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path d="M142 92 C154 130 148 160 156 196" stroke="#111" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <g fill="#2a2a33">
+            <ellipse cx="50" cy="120" rx="6" ry="4"/><ellipse cx="50" cy="142" rx="6" ry="4"/><ellipse cx="48" cy="164" rx="6" ry="4"/><ellipse cx="46" cy="184" rx="6" ry="4"/>
+            <ellipse cx="150" cy="120" rx="6" ry="4"/><ellipse cx="150" cy="142" rx="6" ry="4"/><ellipse cx="152" cy="164" rx="6" ry="4"/><ellipse cx="154" cy="184" rx="6" ry="4"/>
+          </g>
+          <!-- vestido -->
+          <path d="M60 170 Q100 150 140 170 L160 240 L40 240 Z" fill="#0d0d12"/>
+          <!-- cuello blanco -->
+          <path d="M72 166 L100 186 L84 196 Z" fill="#f4f1ea"/>
+          <path d="M128 166 L100 186 L116 196 Z" fill="#f4f1ea"/>
+          <!-- cuello -->
+          <rect x="90" y="140" width="20" height="30" fill="#e9e4dc"/>
+          <!-- cara -->
+          <ellipse cx="100" cy="104" rx="40" ry="46" fill="#efe9e1"/>
+          <!-- cabello -->
+          <path d="M58 104 C56 52 144 52 142 104 C142 80 132 70 128 68 L72 68 C68 70 58 80 58 104 Z" fill="#111"/>
+          <path d="M66 70 L134 70 L134 86 L66 86 Z" fill="#111"/>
+          <!-- ojos -->
+          <ellipse cx="85" cy="104" rx="5" ry="6" fill="#111"/>
+          <ellipse cx="115" cy="104" rx="5" ry="6" fill="#111"/>
+          <circle cx="86.5" cy="102" r="1.5" fill="#fff"/>
+          <circle cx="116.5" cy="102" r="1.5" fill="#fff"/>
+          <!-- ojeras suaves -->
+          <path d="M78 114 Q85 118 92 114" stroke="#b9a9c9" stroke-width="2" fill="none"/>
+          <path d="M108 114 Q115 118 122 114" stroke="#b9a9c9" stroke-width="2" fill="none"/>
+          <!-- boca (media sonrisa) -->
+          <path d="M92 130 Q100 134 110 128" stroke="#7a2a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="portrait__frame"></div>
+      </div>
+
+      <h1 class="hero__name">Paula</h1>
+      <div class="hero__age">
+        <span class="hero__age-label">cumple</span>
+        <span class="hero__age-num">7</span>
+        <span class="hero__age-label">años</span>
+      </div>
+
+      <p class="hero__quote">“Prometo no sonreír demasiado…<br>pero sí comer mucho pastel.”</p>
+
+      <a href="#detalles" class="scroll-down" aria-label="Ver detalles">
+        <span>desliza</span>
+        <span class="scroll-down__arrow">⌄</span>
+      </a>
+
+      <div class="thing" aria-hidden="true" title="¡Hola!">✋</div>
+    </header>
+
+    <!-- ===== CONTADOR ===== -->
+    <section class="section countdown-section">
+      <h2 class="section__title">Faltan</h2>
+      <div id="countdown" class="countdown">
+        <div class="countdown__box"><span id="cd-days">00</span><small>días</small></div>
+        <div class="countdown__box"><span id="cd-hours">00</span><small>horas</small></div>
+        <div class="countdown__box"><span id="cd-min">00</span><small>minutos</small></div>
+        <div class="countdown__box"><span id="cd-sec">00</span><small>segundos</small></div>
+      </div>
+      <p id="countdown-done" class="countdown__done" hidden>¡Hoy es el gran día! 🖤🎂</p>
+    </section>
+
+    <!-- ===== DETALLES ===== -->
+    <section id="detalles" class="section details">
+      <h2 class="section__title">La cita</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card__icon">📜</div>
+          <h3>Fecha</h3>
+          <p id="txt-fecha" class="card__main">—</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🕰️</div>
+          <h3>Hora</h3>
+          <p id="txt-hora" class="card__main">—</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🏚️</div>
+          <h3>Lugar</h3>
+          <p id="txt-lugar" class="card__main">—</p>
+          <p id="txt-direccion" class="card__sub">—</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🖤</div>
+          <h3>Código de vestimenta</h3>
+          <p id="txt-dress" class="card__main">—</p>
+        </article>
+      </div>
+      <a id="calendarBtn" class="btn btn--ghost" target="_blank" rel="noopener">📅 Agregar a mi calendario</a>
+    </section>
+
+    <!-- ===== MAPA ===== -->
+    <section class="section map-section">
+      <h2 class="section__title">Cómo llegar</h2>
+      <p class="section__lead">Sigue a los cuervos… o usa el mapa 🐦‍⬛</p>
+      <div class="map">
+        <iframe id="mapFrame" title="Mapa de ubicación de la fiesta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <a id="directionsBtn" class="btn btn--primary" target="_blank" rel="noopener">📍 Abrir en Google Maps</a>
+    </section>
+
+    <!-- ===== CONFIRMACIÓN ===== -->
+    <section class="section rsvp">
+      <h2 class="section__title">Confirma tu asistencia</h2>
+      <p class="section__lead">Por favor confirma antes del <strong id="txt-limite">—</strong></p>
+
+      <form id="rsvpForm" class="rsvp__form" novalidate>
+        <label class="field">
+          <span>Nombre del invitado</span>
+          <input type="text" id="rsvpName" placeholder="Ej. Sofía y familia" required autocomplete="name">
+        </label>
+
+        <fieldset class="field field--radios">
+          <legend>¿Vendrás?</legend>
+          <label class="radio"><input type="radio" name="attend" value="si" checked> <span>¡Sí, ahí estaré! 🖤</span></label>
+          <label class="radio"><input type="radio" name="attend" value="no"> <span>No podré ir 🥀</span></label>
+        </fieldset>
+
+        <label class="field" id="guestsField">
+          <span>Número de asistentes</span>
+          <select id="rsvpGuests">
+            <option>1</option><option selected>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Mensaje para Paula (opcional)</span>
+          <textarea id="rsvpMsg" rows="3" placeholder="Escribe algo tenebrosamente bonito…"></textarea>
+        </label>
+
+        <p id="rsvpError" class="rsvp__error" hidden>Por favor escribe tu nombre ✍️</p>
+
+        <button type="submit" class="btn btn--whatsapp">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          Enviar confirmación por WhatsApp
+        </button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__big">¡Te esperamos!</p>
+      <p>Con cariño (y un toque de oscuridad),<br><strong id="txt-firma">La familia de Paula</strong></p>
+      <p class="footer__tiny">🕷️ 🖤 🎻 🥀 🦇</p>
+      <p class="footer__credit">Hecho con 🖤 por <a href="https://www.instagram.com/meligcoral/" target="_blank" rel="noopener">© Melissa González</a> · WhatsApp <a href="https://wa.me/595981172777" target="_blank" rel="noopener">+595 981 172 777</a></p>
+    </footer>
+  </main>
+
+  <!-- Si pones un archivo de música (ej. musica.mp3) configúralo en script.js -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

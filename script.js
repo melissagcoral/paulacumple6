@@ -3,7 +3,7 @@
    ========================================================= */
 const CONFIG = {
   nombre: 'Paula',
-  edad: 7,
+  edad: 6,
 
   // Fecha y hora de la fiesta (formato: AAAA-MM-DDTHH:MM)
   fechaHora: '2027-01-23T16:00',

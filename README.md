@@ -1,4 +1,4 @@
-# Paula cumple 7 🖤
+# Paula cumple 6 🖤
 
 Invitación web de cumpleaños con temática gótica (estilo Merlina).
 

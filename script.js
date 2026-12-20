@@ -16,7 +16,7 @@ const CONFIG = {
   // Lo que se buscará en Google Maps (dirección o "lat,lng")
   mapaBusqueda: 'Quinta M&D, Areguá, Paraguay',
   // Mapa embebido copiado de Google Maps (Compartir → Insertar un mapa). Si se deja '', se usa mapaBusqueda
-  mapaEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13711.898634546342!2d-57.39465951919555!3d-25.32377861236945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945db30075042189%3A0xc5ae272adbf35bc6!2sQuinta%20M%26D!5e1!3m2!1ses-419!2sus!4v1797723545194!5m2!1ses-419!2sus',
+  mapaEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d-57.375726!3d-25.323791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945db30075042189%3A0xc5ae272adbf35bc6!2sQuinta%20M%26D!5e1!3m2!1ses-419!2sus!4v1797723545194!5m2!1ses-419!2sus',
 
   dressCode: 'Negro, blanco o morado',
 
@@ -26,8 +26,14 @@ const CONFIG = {
 
   firma: 'La familia de Paula',
 
-  // Música: deja '' para usar la melodía gótica original incluida.
-  // Para tu propia canción, sube un mp3 junto a index.html y pon su nombre, ej. 'musica.mp3'
+  // Música (se usa la primera opción que tenga valor):
+  // 1) youtube: el ID o el link completo de un video de YouTube.
+  //    Ej. 'https://www.youtube.com/watch?v=XXXXXXXXXXX' o solo 'XXXXXXXXXXX'
+  //    youtubeInicio: segundo desde el que empieza la canción (0 = desde el inicio)
+  youtube: 'https://www.youtube.com/watch?v=BqzsNrpX6EQ', // Dance Dance Dance Merlina – F4ST (oficial)
+  youtubeInicio: 0,
+  // 2) musicaUrl: un mp3 propio junto a index.html, ej. 'musica.mp3'
+  // 3) Si ambos quedan en '', suena el vals gótico original incluido.
   musicaUrl: ''
 };
 
@@ -122,7 +128,8 @@ form.addEventListener('submit', (e) => {
     : `🥀 ¡Hola! Soy *${nombre}*. Lamentablemente no podré asistir al cumpleaños de ${CONFIG.nombre}.`;
   if (mensaje) texto += `\n💌 Mensaje: ${mensaje}`;
 
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank');
+  // Se usa api.whatsapp.com (no wa.me): la redirección de wa.me rompe los emojis (llegan como �)
+  window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(texto)}`, '_blank');
 });
 
 /* =========================================================
@@ -258,8 +265,60 @@ const Vals = (() => {
 const audio = $('#bgAudio');
 if (CONFIG.musicaUrl) audio.src = CONFIG.musicaUrl;
 
+/* --- YouTube --- */
+const ytId = (() => {
+  const v = (CONFIG.youtube || '').trim();
+  const m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+})();
+let fuente = ytId ? 'youtube' : (CONFIG.musicaUrl ? 'mp3' : 'vals');
+let ytPlayer = null, ytListo = false, ytPendiente = false;
+
+if (fuente === 'youtube') {
+  $('#musicaSection').hidden = false;
+  window.onYouTubeIframeAPIReady = () => {
+    ytPlayer = new YT.Player('ytPlayer', {
+      videoId: ytId,
+      playerVars: {
+        start: CONFIG.youtubeInicio || 0, loop: 1, playlist: ytId,
+        playsinline: 1, rel: 0, modestbranding: 1
+      },
+      events: {
+        onReady: () => {
+          ytListo = true;
+          ytPlayer.setVolume(70);
+          if (ytPendiente) ytPlayer.playVideo();
+        },
+        onStateChange: (e) => {
+          // Mantener el botón flotante sincronizado si tocan el video directamente
+          if (e.data === YT.PlayerState.PLAYING) { musicaActiva = true; musicBtn.classList.add('playing'); }
+          if (e.data === YT.PlayerState.PAUSED) { if (musicaActiva !== 'auto') musicaActiva = false; musicBtn.classList.remove('playing'); }
+        },
+        onError: () => {
+          // Video no disponible o sin permiso para insertarse: usar el vals incluido
+          $('#musicaSection').hidden = true;
+          const sonaba = musicaActiva || ytPendiente;
+          fuente = CONFIG.musicaUrl ? 'mp3' : 'vals';
+          if (sonaba) playMusic();
+        }
+      }
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => {
+    // Sin conexión a YouTube: usar el vals incluido
+    $('#musicaSection').hidden = true;
+    fuente = CONFIG.musicaUrl ? 'mp3' : 'vals';
+    if (ytPendiente) playMusic();
+  };
+  document.head.appendChild(s);
+}
+
 function playMusic() {
-  if (CONFIG.musicaUrl) {
+  if (fuente === 'youtube') {
+    if (ytListo) ytPlayer.playVideo(); else ytPendiente = true;
+  } else if (fuente === 'mp3') {
     audio.volume = 0.6;
     audio.play().catch(() => {});
   } else {
@@ -269,7 +328,9 @@ function playMusic() {
   musicBtn.classList.add('playing');
 }
 function pauseMusic() {
-  if (CONFIG.musicaUrl) audio.pause(); else Vals.pause();
+  if (fuente === 'youtube') { ytPendiente = false; if (ytListo) ytPlayer.pauseVideo(); }
+  else if (fuente === 'mp3') audio.pause();
+  else Vals.pause();
   musicaActiva = false;
   musicBtn.classList.remove('playing');
 }

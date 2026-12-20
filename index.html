@@ -83,6 +83,13 @@
       <p id="countdown-done" class="countdown__done" hidden>¡Hoy es el gran día! 🖤🎂</p>
     </section>
 
+    <!-- ===== MÚSICA (solo aparece si se configura un video de YouTube) ===== -->
+    <section id="musicaSection" class="section musica-section" hidden>
+      <h2 class="section__title">Banda sonora</h2>
+      <p class="section__lead">Si no escuchas nada, toca ▶ en el video 🎻</p>
+      <div class="yt"><div id="ytPlayer"></div></div>
+    </section>
+
     <!-- ===== DETALLES ===== -->
     <section id="detalles" class="section details">
       <h2 class="section__title">La cita</h2>
@@ -130,7 +137,7 @@
       <form id="rsvpForm" class="rsvp__form" novalidate>
         <label class="field">
           <span>Nombre del invitado</span>
-          <input type="text" id="rsvpName" placeholder="Ej. Sofía y familia" required autocomplete="name">
+          <input type="text" id="rsvpName" placeholder="Ej. Laura y familia" required autocomplete="name">
         </label>
 
         <fieldset class="field field--radios">
